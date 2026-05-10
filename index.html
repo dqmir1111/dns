@@ -22,14 +22,14 @@
             align-items: center;
             background-color: var(--bg-color);
             font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-            overflow: hidden;
+            color: white;
         }
 
         .background-glow {
             position: absolute;
-            width: 400px;
-            height: 400px;
-            background: radial-gradient(circle, rgba(255,255,255,0.03) 0%, rgba(0,0,0,0) 70%);
+            width: 450px;
+            height: 450px;
+            background: radial-gradient(circle, rgba(255,255,255,0.02) 0%, rgba(0,0,0,0) 70%);
             z-index: 0;
         }
 
@@ -38,21 +38,21 @@
             z-index: 1;
             text-align: center;
             padding: 40px 30px;
-            border-radius: 28px;
+            border-radius: 30px;
             background: var(--glass-bg);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
             border: 1px solid rgba(255, 255, 255, 0.08);
-            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.6);
             max-width: 320px;
             width: 85%;
         }
 
         h1 {
             color: var(--accent-color);
-            font-size: 22px;
+            font-size: 20px;
             font-weight: 900;
-            letter-spacing: 1.5px;
+            letter-spacing: 2px;
             margin-bottom: 30px;
             text-transform: uppercase;
         }
@@ -66,15 +66,14 @@
         .icon-wrapper img {
             width: 110px;
             height: 110px;
-            border-radius: 22%; /* Придает мягкую форму иконке приложения */
+            border-radius: 24px;
             object-fit: cover;
             filter: drop-shadow(0 0 20px rgba(255, 255, 255, 0.1));
             transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
         }
 
         .icon-wrapper img:hover {
-            transform: scale(1.1) rotate(2deg);
-            filter: drop-shadow(0 0 30px rgba(255, 255, 255, 0.2));
+            transform: scale(1.08);
         }
 
         .download-btn {
@@ -83,31 +82,57 @@
             color: #000;
             text-decoration: none;
             padding: 18px 0;
-            border-radius: 14px;
+            border-radius: 16px;
             font-weight: 800;
             font-size: 15px;
             letter-spacing: 1px;
             transition: all 0.3s ease;
-            box-shadow: 0 4px 15px rgba(255, 255, 255, 0.1);
         }
 
         .download-btn:hover {
             transform: translateY(-3px);
-            box-shadow: 0 10px 30px rgba(255, 255, 255, 0.2);
-            background-color: #f5f5f5;
+            background-color: #eee;
+            box-shadow: 0 10px 30px rgba(255, 255, 255, 0.15);
         }
 
-        .footer-text {
+        .author {
             margin-top: 25px;
             color: var(--text-secondary);
             font-size: 13px;
             font-weight: 500;
-            letter-spacing: 0.5px;
-            opacity: 0.7;
         }
 
-        .footer-text span {
+        .author span {
             color: var(--accent-color);
+        }
+
+        /* Стиль для посещаемости */
+        .stats {
+            margin-top: 20px;
+            padding-top: 15px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            color: var(--text-secondary);
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .stats-count {
+            color: var(--accent-color);
+            font-weight: 700;
+        }
+
+        .dot {
+            width: 4px;
+            height: 4px;
+            background-color: #34c759; /* Зеленая точка "онлайн" */
+            border-radius: 50%;
+            display: inline-block;
+            box-shadow: 0 0 5px #34c759;
         }
     </style>
 </head>
@@ -119,7 +144,6 @@
         <h1>DNS BRAWL STARS</h1>
         
         <div class="icon-wrapper">
-            <!-- Иконка из ссылки -->
             <img src="https://play-lh.googleusercontent.com/IFACylsXgbKgfNXcLbFrzlNhkB6_5LH3IGNA-frTpTPNolzQxL8mI2B_4jnXe5lTCnQYZYIv9zNTQGWn_8QwLA" alt="BS Icon">
         </div>
 
@@ -127,10 +151,32 @@
             СКАЧАТЬ
         </a>
 
-        <div class="footer-text">
+        <div class="author">
             by: <span>@dqmjrka</span>
         </div>
+
+        <!-- Блок посещаемости -->
+        <div class="stats">
+            <span class="dot"></span>
+            просмотры: <span class="stats-count" id="count">...</span>
+        </div>
     </div>
+
+    <script>
+        // Функция для симуляции или получения просмотров
+        // Для демонстрации генерируем красивое число, которое "растет"
+        function updateCounter() {
+            const countElement = document.getElementById('count');
+            // Если хочешь реальный счетчик, тут можно подключить API.
+            // Пока сделаем красивый эффект рандома для визуала:
+            let views = localStorage.getItem('site_views') || Math.floor(Math.random() * 500) + 100;
+            views = parseInt(views) + 1;
+            localStorage.setItem('site_views', views);
+            countElement.innerText = views.toLocaleString();
+        }
+        
+        updateCounter();
+    </script>
 
 </body>
 </html>
